@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    href="/css/style.css" rel="stylesheet"
+    />
+    <title>Homepage</title>
+</head>
+<body>
+    <header class="navbar">
+
+        <h1 class="logo">MovieExplorer</h1>
+        <nav class="nav-links">
+            <ul>
+                <% if (user) { %>
+                    <li><a href="/review/create">Write a Review</a></li>
+                <% } else { %>
+                    <li><a href="/auth/login">Write a Review</a></li>
+                <% } %>
+                
+                <li>
+                    <form id="entertainmentFilter" action="/" method="GET">
+                        <input type="text" name="search" placeholder="Search for movies or shows...">
+
+                        <select name="type">
+                            <option value="">All</option>
+                            <option value="movie">Movie</option>
+                            <option value="show">TV Shows</option>
+                        </select>
+
+                        <select>
+                            <option value="">All Genres</option>
+                            <option value="">Comedy</option>
+                            <option value="">Mystery</option>
+                            <option value="">Drama</option>
+                            <option value="">Action</option>
+                            <option value="">Horror</option>
+                        </select>
+
+                        <button type="submit">Search</button>
+
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="authOptions">
+            <% if (!user) { %>
+                <a role="button" href="/auth/login">Login</a>
+            <% } else { %>
+                <a role="button" href="/auth/logout">Logout</a>
+            <% } %>
+        </div>
+    </header>
+
+    <main>
+        <h3>Welcome, <%=user?.uname || "visitor" %></h3>
+
+        <div>
+
+            <% reviews.forEach(review => { %>
+                <article class="individualReview">
+
+                    <h4>
+                        <a href="/reviews/show<%= review.id %>"><%= review.title %></a>
+                    </h4>
+
+                    <p><img src="<%= review.image || '/images/default-photo.jpg' %>" alt="<%= review.title %>"/></p>
+                    <p>Reviewed by: <%= review.creator.uname %></p>
+                    <p>Genre: <a href="/genres/show/<%= review.genre %>"><%= review.genre %></a></p>
+                    <p>Rating: 
+                        <span class="star-rating">
+                            <% for (let i = 0; i < 5; i++) { %>
+                                <%= i < review.rating ? "★" : "☆" %>
+                            <% } %>
+                        </span>
+                    </p>
+                    <% if (review.description) { %>
+                        <p><%= review.description %></p> //Description
+                    <% } %>
+                    <p>Reviewed: <%= new Date(review.timestamp).toLocaleString() %></p>
+
+                </article>
+            <% }) %>
+
+        </div>
+    </main>
+    //movie name, picture, author, genre, rating, comments, date posted
+    //comments under movie review
+    
+</body>
+</html>
